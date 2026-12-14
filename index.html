@@ -1,0 +1,968 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Present Continuous vs. Present Simple — Bilingual Grammar Deck</title>
+<link rel="icon" type="image/png" href="favicon.png">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'Inter', 'system-ui', 'sans-serif'],
+            display: ['"Fredoka"', '"Plus Jakarta Sans"', 'sans-serif'],
+          },
+          colors: {
+            ink: '#1e1b2e',
+            muted: '#524b6b',
+            violetDeep: '#5b21b6',
+            violetSoft: '#ede9fe',
+            amberRich: '#b45309',
+            amberSoft: '#fef3c7',
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    /* Smooth gradient canvas combining soft violet (#7C3AED / #A855F7 / #DDD6FE) and warm yellow (#FACC15 / #FEF08A) */
+    .bg-violet-yellow-mesh {
+      background-color: #faf5ff;
+      background-image:
+        radial-gradient(at 8% 10%, rgba(124, 58, 237, 0.24) 0px, transparent 52%),
+        radial-gradient(at 92% 14%, rgba(250, 204, 21, 0.38) 0px, transparent 50%),
+        radial-gradient(at 86% 88%, rgba(221, 214, 254, 0.72) 0px, transparent 54%),
+        radial-gradient(at 14% 88%, rgba(254, 240, 138, 0.58) 0px, transparent 52%),
+        linear-gradient(135deg, #ddd6fe 0%, #f5f3ff 36%, #fef9c3 78%, #fef08a 100%);
+    }
+
+    /* Crisp frosted glass card surface */
+    .glass-card {
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(255, 255, 255, 0.95);
+      box-shadow:
+        0 14px 36px -14px rgba(124, 58, 237, 0.14),
+        0 4px 14px -4px rgba(161, 98, 7, 0.08);
+    }
+
+    /* Slide transition animations */
+    .slide-enter {
+      animation: slideFadeIn 0.34s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes slideFadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(12px) scale(0.992);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    /* Subtle pill highlights */
+    .pill-violet {
+      background: linear-gradient(135deg, rgba(124, 58, 237, 0.14), rgba(168, 85, 247, 0.22));
+      color: #4c1d95;
+      border: 1px solid rgba(124, 58, 237, 0.28);
+    }
+
+    .pill-yellow {
+      background: linear-gradient(135deg, rgba(250, 204, 21, 0.28), rgba(254, 240, 138, 0.55));
+      color: #713f12;
+      border: 1px solid rgba(202, 138, 4, 0.34);
+    }
+  </style>
+</head>
+<body class="bg-violet-yellow-mesh text-ink min-h-screen flex flex-col justify-between antialiased selection:bg-yellow-200 selection:text-ink overflow-x-hidden">
+
+  <!-- Top Navigation & Progress Bar -->
+  <header class="w-full max-w-6xl mx-auto px-4 sm:px-6 pt-3 sm:pt-5">
+    <div class="glass-card rounded-2xl px-4 py-2.5 flex items-center justify-between gap-3">
+      <!-- Brand / Topic Label -->
+      <button
+        type="button"
+        onclick="goToSlide(0)"
+        class="flex items-center gap-2.5 text-left rounded-xl p-1.5 hover:bg-white/75 transition cursor-pointer"
+        aria-label="Go to start slide"
+      >
+        <span class="w-3.5 h-3.5 rounded-full bg-gradient-to-br from-violet-600 via-purple-500 to-yellow-400 shrink-0 shadow-sm"></span>
+        <span class="font-display font-semibold text-sm sm:text-base tracking-tight text-ink truncate">
+          Grammar Deck <span class="hidden sm:inline text-muted font-sans font-normal text-xs ml-1">• EN / UA (8 Slides)</span>
+        </span>
+      </button>
+
+      <!-- Top Quick Controls & Counter -->
+      <div class="flex items-center gap-2 sm:gap-3">
+        <span
+          id="top-slide-counter"
+          class="text-xs sm:text-sm font-semibold px-3 py-1.5 rounded-xl bg-white/90 text-ink border border-violet-200/80"
+        >
+          1 / 8
+        </span>
+        <button
+          type="button"
+          id="top-prev-btn"
+          onclick="prevSlide()"
+          class="p-2.5 rounded-xl bg-white/90 hover:bg-white text-ink border border-violet-200/80 transition disabled:opacity-35 disabled:pointer-events-none cursor-pointer"
+          aria-label="Previous slide"
+        >
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+          </svg>
+        </button>
+        <button
+          type="button"
+          id="top-next-btn"
+          onclick="nextSlide()"
+          class="p-2.5 rounded-xl bg-gradient-to-r from-violet-600 to-yellow-500 hover:from-violet-700 hover:to-yellow-600 text-white font-semibold shadow-sm transition disabled:opacity-35 disabled:pointer-events-none cursor-pointer"
+          aria-label="Next slide"
+        >
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Progress Track -->
+    <div class="w-full h-1.5 bg-white/65 rounded-full mt-2 overflow-hidden border border-white/80">
+      <div
+        id="progress-bar"
+        class="h-full bg-gradient-to-r from-violet-600 via-purple-500 to-yellow-400 rounded-full transition-all duration-300 ease-out"
+        style="width: 12.5%;"
+      ></div>
+    </div>
+  </header>
+
+  <!-- Main Slide Stage (16:9-friendly centered stage) -->
+  <main
+    id="slide-stage"
+    class="w-full max-w-6xl mx-auto px-4 sm:px-6 py-4 sm:py-6 flex-1 flex items-center justify-center"
+  >
+    <div id="slide-container" class="w-full"></div>
+  </main>
+
+  <!-- Bottom Navigation Controls -->
+  <footer class="w-full max-w-6xl mx-auto px-4 sm:px-6 pb-4 sm:pb-6">
+    <div class="glass-card rounded-2xl px-4 py-2.5 flex flex-col sm:flex-row items-center justify-between gap-3">
+      <!-- Dot Indicators -->
+      <div id="dot-indicators" class="flex flex-wrap items-center justify-center gap-2" role="tablist" aria-label="Slide navigation"></div>
+
+      <!-- Prev / Next & Hint -->
+      <div class="flex items-center gap-2.5 w-full sm:w-auto justify-between sm:justify-end">
+        <span class="text-xs text-muted hidden md:inline mr-2">
+          Use <kbd class="px-1.5 py-0.5 text-[11px] font-semibold bg-white rounded border border-violet-200">←</kbd>
+          <kbd class="px-1.5 py-0.5 text-[11px] font-semibold bg-white rounded border border-violet-200">→</kbd>
+          or swipe
+        </span>
+        <button
+          type="button"
+          id="bottom-prev-btn"
+          onclick="prevSlide()"
+          class="flex-1 sm:flex-initial px-4 py-2 rounded-xl bg-white/90 hover:bg-white text-ink text-sm font-semibold border border-violet-200/80 transition disabled:opacity-35 disabled:pointer-events-none cursor-pointer"
+        >
+          ← Back / Назад
+        </button>
+        <button
+          type="button"
+          id="bottom-next-btn"
+          onclick="nextSlide()"
+          class="flex-1 sm:flex-initial px-5 py-2 rounded-xl bg-gradient-to-r from-violet-600 to-yellow-500 hover:from-violet-700 hover:to-yellow-600 text-white text-sm font-semibold shadow-sm transition disabled:opacity-35 disabled:pointer-events-none cursor-pointer"
+        >
+          Next / Далі →
+        </button>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    /**
+     * Expanded 8-Slide Bilingual Grammar Presentation Data (Simple English + Ukrainian)
+     */
+    const slides = [
+      // SLIDE 1: Title & Overview
+      {
+        id: 'intro',
+        render: () => `
+          <div class="slide-enter glass-card rounded-3xl p-6 sm:p-9 lg:p-10">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-7 items-center">
+              <div class="lg:col-span-7 space-y-4">
+                <div class="inline-flex flex-wrap items-center gap-2">
+                  <span class="pill-violet text-xs sm:text-sm font-semibold px-3.5 py-1 rounded-full">
+                    Slide 1 • Overview
+                  </span>
+                  <span class="pill-yellow text-xs sm:text-sm font-semibold px-3.5 py-1 rounded-full">
+                    Огляд теми • EN &amp; UA
+                  </span>
+                </div>
+
+                <h1 class="font-display text-3xl sm:text-5xl font-semibold tracking-tight text-ink leading-tight">
+                  Present Continuous <span class="text-violet-700">vs.</span> <span class="text-amber-700">Present Simple</span>
+                </h1>
+
+                <p class="text-base sm:text-xl font-medium text-muted">
+                  Теперішній тривалий час проти Теперішнього простого часу
+                </p>
+
+                <div class="space-y-2.5 text-sm sm:text-base leading-relaxed text-ink/90">
+                  <p>
+                    A clear, step-by-step guide for students: how to form sentences, ask questions,
+                    and choose the right tense with confidence.
+                  </p>
+                  <p class="text-muted bg-violet-50/75 rounded-2xl p-3.5 border border-violet-200/60">
+                    Зрозумілий покроковий урок: як будувати ствердження, заперечення і питання та легко розрізняти обидва часи.
+                  </p>
+                </div>
+
+                <div class="pt-1 flex flex-wrap gap-3">
+                  <button
+                    type="button"
+                    onclick="nextSlide()"
+                    class="px-6 py-3 rounded-2xl bg-gradient-to-r from-violet-600 to-yellow-500 hover:from-violet-700 hover:to-yellow-600 text-white font-semibold text-sm sm:text-base shadow-md transition cursor-pointer"
+                  >
+                    Start Lesson / Почати урок →
+                  </button>
+                </div>
+              </div>
+
+              <!-- Visual Core Difference Summary -->
+              <div class="lg:col-span-5 space-y-3.5">
+                <div class="rounded-2xl p-4 sm:p-5 bg-violet-50/90 border border-violet-200/80">
+                  <div class="flex items-center justify-between mb-1.5">
+                    <span class="font-display text-base sm:text-lg font-semibold text-violet-900">Present Continuous</span>
+                    <span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-violet-600 text-white">am / is / are + V-ing</span>
+                  </div>
+                  <p class="text-sm text-ink font-medium">Happening <strong>right now</strong> or <strong>temporary</strong>.</p>
+                  <p class="text-xs sm:text-sm text-muted mt-0.5">Дія триває <strong>прямо зараз</strong> або <strong>тимчасово</strong>.</p>
+                </div>
+
+                <div class="rounded-2xl p-4 sm:p-5 bg-yellow-50/95 border border-yellow-300/80">
+                  <div class="flex items-center justify-between mb-1.5">
+                    <span class="font-display text-base sm:text-lg font-semibold text-amber-950">Present Simple</span>
+                    <span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-yellow-400 text-ink">V / V+s/es</span>
+                  </div>
+                  <p class="text-sm text-ink font-medium"><strong>Habits</strong>, <strong>routines</strong> &amp; <strong>facts</strong>.</p>
+                  <p class="text-xs sm:text-sm text-muted mt-0.5"><strong>Звички</strong>, <strong>розклад</strong> і <strong>факти</strong>.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        `,
+      },
+
+      // SLIDE 2: Present Continuous — When & Why We Use It
+      {
+        id: 'pc-usage',
+        render: () => `
+          <div class="slide-enter glass-card rounded-3xl p-5 sm:p-8 lg:p-9 space-y-5">
+            <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3 border-b border-violet-200/70 pb-3.5">
+              <div>
+                <span class="pill-violet text-xs font-semibold px-3 py-1 rounded-full">Slide 2 • When &amp; Why</span>
+                <h2 class="font-display text-2xl sm:text-3xl font-semibold text-ink mt-1.5">
+                  Present Continuous: When We Use It <span class="text-base sm:text-xl font-normal text-muted">/ Коли вживаємо</span>
+                </h2>
+              </div>
+              <div class="bg-yellow-100/85 border border-yellow-300/80 rounded-2xl px-3.5 py-2 text-xs sm:text-sm">
+                <span class="font-bold text-amber-950">Markers / Маркери:</span>
+                <span class="text-ink/90">now, right now, at the moment, today, this week</span>
+              </div>
+            </div>
+
+            <!-- 3 Core Uses -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-3.5">
+              <div class="bg-white/85 rounded-2xl p-4 border border-violet-200/70">
+                <p class="font-display text-sm font-semibold text-violet-800">1. Right Now (Зараз у цю мить)</p>
+                <p class="text-xs sm:text-sm text-ink/90 mt-1">Action in progress while we speak.</p>
+                <p class="text-xs text-muted mt-0.5">Дія відбувається прямо під час розмови.</p>
+              </div>
+              <div class="bg-white/85 rounded-2xl p-4 border border-violet-200/70">
+                <p class="font-display text-sm font-semibold text-violet-800">2. Temporary (Тимчасово)</p>
+                <p class="text-xs sm:text-sm text-ink/90 mt-1">Happening around now, not forever.</p>
+                <p class="text-xs text-muted mt-0.5">Триває в цей період, але не назавжди.</p>
+              </div>
+              <div class="bg-white/85 rounded-2xl p-4 border border-violet-200/70">
+                <p class="font-display text-sm font-semibold text-violet-800">3. Changing (Зміни навколо)</p>
+                <p class="text-xs sm:text-sm text-ink/90 mt-1">Situations that are changing or growing.</p>
+                <p class="text-xs text-muted mt-0.5">Ситуації, які змінюються чи розвиваються.</p>
+              </div>
+            </div>
+
+            <!-- 6 Bilingual Examples -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+              <div class="bg-white/90 rounded-xl p-3.5 border border-violet-100">
+                <p class="text-sm font-semibold text-ink">“Listen! Someone <span class="text-violet-700">is playing</span> the piano.”</p>
+                <p class="text-xs text-muted mt-1">Послухай! Хтось зараз грає на піаніно.</p>
+              </div>
+              <div class="bg-white/90 rounded-xl p-3.5 border border-violet-100">
+                <p class="text-sm font-semibold text-ink">“I <span class="text-violet-700">am doing</span> my homework right now.”</p>
+                <p class="text-xs text-muted mt-1">Я прямо зараз роблю домашнє завдання.</p>
+              </div>
+              <div class="bg-white/90 rounded-xl p-3.5 border border-violet-100">
+                <p class="text-sm font-semibold text-ink">“She <span class="text-violet-700">is staying</span> with her aunt this week.”</p>
+                <p class="text-xs text-muted mt-1">Цього тижня вона тимчасово живе в тітки.</p>
+              </div>
+              <div class="bg-white/90 rounded-xl p-3.5 border border-violet-100">
+                <p class="text-sm font-semibold text-ink">“They <span class="text-violet-700">are having</span> lunch at the moment.”</p>
+                <p class="text-xs text-muted mt-1">Вони зараз обідають у цю мить.</p>
+              </div>
+              <div class="bg-white/90 rounded-xl p-3.5 border border-violet-100">
+                <p class="text-sm font-semibold text-ink">“It <span class="text-violet-700">is raining</span> outside today.”</p>
+                <p class="text-xs text-muted mt-1">Сьогодні надворі йде дощ.</p>
+              </div>
+              <div class="bg-white/90 rounded-xl p-3.5 border border-violet-100">
+                <p class="text-sm font-semibold text-ink">“My English <span class="text-violet-700">is getting</span> better!”</p>
+                <p class="text-xs text-muted mt-1">Моя англійська стає кращою!</p>
+              </div>
+            </div>
+          </div>
+        `,
+      },
+
+      // SLIDE 3: Present Continuous — How to Form & Positive Sentences (+)
+      {
+        id: 'pc-positive',
+        render: () => `
+          <div class="slide-enter glass-card rounded-3xl p-5 sm:p-8 lg:p-9 space-y-5">
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 border-b border-violet-200/70 pb-3.5">
+              <div>
+                <span class="pill-violet text-xs font-semibold px-3 py-1 rounded-full">Slide 3 • Positive (+)</span>
+                <h2 class="font-display text-2xl sm:text-3xl font-semibold text-ink mt-1.5">
+                  Formation &amp; Positive Sentences <span class="text-base sm:text-xl font-normal text-muted">/ Ствердження (+)</span>
+                </h2>
+              </div>
+              <div class="bg-violet-100/90 border border-violet-300/80 rounded-2xl px-4 py-2 text-center">
+                <span class="block text-[11px] font-bold uppercase text-violet-800">Structure / Формула</span>
+                <span class="font-display text-sm sm:text-base font-semibold text-violet-950">Subject + am / is / are + verb-ing</span>
+              </div>
+            </div>
+
+            <!-- Pronoun Breakdown & Spelling Notes -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+              <div class="lg:col-span-6 bg-white/85 rounded-2xl p-4 border border-violet-200/70 space-y-2">
+                <p class="text-xs font-bold uppercase tracking-wider text-violet-800">Pronouns &amp; Short Forms / Займенники</p>
+                <div class="grid grid-cols-3 gap-2 text-xs sm:text-sm">
+                  <div class="bg-violet-50 rounded-xl p-2.5">
+                    <p class="font-bold text-violet-900">I</p>
+                    <p class="text-ink">am (<strong>I’m</strong>)</p>
+                    <p class="text-muted text-xs">reading</p>
+                  </div>
+                  <div class="bg-violet-50 rounded-xl p-2.5">
+                    <p class="font-bold text-violet-900">He / She / It</p>
+                    <p class="text-ink">is (<strong>he’s / she’s / it’s</strong>)</p>
+                    <p class="text-muted text-xs">reading</p>
+                  </div>
+                  <div class="bg-yellow-50 rounded-xl p-2.5 border border-yellow-200/80">
+                    <p class="font-bold text-amber-950">We / You / They</p>
+                    <p class="text-ink">are (<strong>we’re / you’re / they’re</strong>)</p>
+                    <p class="text-muted text-xs">reading</p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="lg:col-span-6 bg-yellow-50/85 rounded-2xl p-4 border border-yellow-300/80 space-y-1.5 text-xs sm:text-sm">
+                <p class="font-bold uppercase tracking-wider text-amber-950">Spelling Tips (-ing) / Правила написання</p>
+                <p class="text-ink">• Drop silent <strong>-e</strong>: mak<span class="line-through text-muted">e</span> → <strong>making</strong>, writ<span class="line-through text-muted">e</span> → <strong>writing</strong>.</p>
+                <p class="text-ink">• Double consonant (CVC): ru<strong>n</strong> → <strong>running</strong>, si<strong>t</strong> → <strong>sitting</strong>.</p>
+                <p class="text-ink">• Regular &amp; ending in <strong>-y</strong>: play → <strong>playing</strong>, study → <strong>studying</strong>.</p>
+              </div>
+            </div>
+
+            <!-- 6 Positive Examples -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+              <div class="bg-white/90 rounded-xl p-3.5 border border-violet-100">
+                <p class="text-sm font-semibold text-ink">“I’m <span class="text-violet-700">making</span> a cup of tea.”</p>
+                <p class="text-xs text-muted mt-1">Я заварюю чашку чаю.</p>
+              </div>
+              <div class="bg-white/90 rounded-xl p-3.5 border border-violet-100">
+                <p class="text-sm font-semibold text-ink">“He is <span class="text-violet-700">running</span> in the park.”</p>
+                <p class="text-xs text-muted mt-1">Він біжить у парку.</p>
+              </div>
+              <div class="bg-white/90 rounded-xl p-3.5 border border-violet-100">
+                <p class="text-sm font-semibold text-ink">“She’s <span class="text-violet-700">sitting</span> by the window.”</p>
+                <p class="text-xs text-muted mt-1">Вона сидить біля вікна.</p>
+              </div>
+              <div class="bg-white/90 rounded-xl p-3.5 border border-violet-100">
+                <p class="text-sm font-semibold text-ink">“We are <span class="text-violet-700">playing</span> a board game.”</p>
+                <p class="text-xs text-muted mt-1">Ми граємо в настільну гру.</p>
+              </div>
+              <div class="bg-white/90 rounded-xl p-3.5 border border-violet-100">
+                <p class="text-sm font-semibold text-ink">“You’re <span class="text-violet-700">writing</span> a great story.”</p>
+                <p class="text-xs text-muted mt-1">Ти пишеш чудову історію.</p>
+              </div>
+              <div class="bg-white/90 rounded-xl p-3.5 border border-violet-100">
+                <p class="text-sm font-semibold text-ink">“They are <span class="text-violet-700">studying</span> new words.”</p>
+                <p class="text-xs text-muted mt-1">Вони вчать нові слова.</p>
+              </div>
+            </div>
+          </div>
+        `,
+      },
+
+      // SLIDE 4: Present Continuous — Negative Sentences (-)
+      {
+        id: 'pc-negative',
+        render: () => `
+          <div class="slide-enter glass-card rounded-3xl p-5 sm:p-8 lg:p-9 space-y-5">
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 border-b border-violet-200/70 pb-3.5">
+              <div>
+                <span class="pill-violet text-xs font-semibold px-3 py-1 rounded-full">Slide 4 • Negative (-)</span>
+                <h2 class="font-display text-2xl sm:text-3xl font-semibold text-ink mt-1.5">
+                  Negative Sentences <span class="text-base sm:text-xl font-normal text-muted">/ Заперечні речення (-)</span>
+                </h2>
+              </div>
+              <div class="bg-violet-100/90 border border-violet-300/80 rounded-2xl px-4 py-2 text-center">
+                <span class="block text-[11px] font-bold uppercase text-violet-800">Structure / Формула</span>
+                <span class="font-display text-sm sm:text-base font-semibold text-violet-950">Subject + am/is/are + not + verb-ing</span>
+              </div>
+            </div>
+
+            <!-- Contractions & Contrast Note -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div class="bg-white/85 rounded-2xl p-4 border border-violet-200/70 text-xs sm:text-sm space-y-1">
+                <p class="font-bold text-violet-900">Short Forms / Скорочення:</p>
+                <p class="text-ink">• I am not → <strong>I’m not</strong> (no “amn’t”)</p>
+                <p class="text-ink">• He / She / It is not → <strong>isn’t</strong> or <strong>’s not</strong> (<em>she isn’t / she’s not</em>)</p>
+                <p class="text-ink">• We / You / They are not → <strong>aren’t</strong> or <strong>’re not</strong> (<em>they aren’t / they’re not</em>)</p>
+              </div>
+              <div class="bg-yellow-50/85 rounded-2xl p-4 border border-yellow-300/80 text-xs sm:text-sm space-y-1">
+                <p class="font-bold text-amber-950">Contrast with Positive / Порівняння з (+):</p>
+                <p class="text-ink">• (+) She <strong>is</strong> sleeping. → (−) She <strong>isn’t</strong> sleeping.</p>
+                <p class="text-muted">Вона зараз не спить — вона прокинулася.</p>
+                <p class="text-ink">• Remember: keep <strong>-ing</strong> on the main verb!</p>
+              </div>
+            </div>
+
+            <!-- 6 Negative Examples -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+              <div class="bg-white/90 rounded-xl p-3.5 border border-violet-100">
+                <p class="text-sm font-semibold text-ink">“I’m not <span class="text-violet-700">watching</span> TV right now.”</p>
+                <p class="text-xs text-muted mt-1">Я зараз не дивлюся телевізор.</p>
+              </div>
+              <div class="bg-white/90 rounded-xl p-3.5 border border-violet-100">
+                <p class="text-sm font-semibold text-ink">“He isn’t <span class="text-violet-700">sleeping</span>; he’s awake.”</p>
+                <p class="text-xs text-muted mt-1">Він не спить; він не спить / прокинувся.</p>
+              </div>
+              <div class="bg-white/90 rounded-xl p-3.5 border border-violet-100">
+                <p class="text-sm font-semibold text-ink">“She’s not <span class="text-violet-700">working</span> today.”</p>
+                <p class="text-xs text-muted mt-1">Вона сьогодні не працює.</p>
+              </div>
+              <div class="bg-white/90 rounded-xl p-3.5 border border-violet-100">
+                <p class="text-sm font-semibold text-ink">“We aren’t <span class="text-violet-700">going</span> out tonight.”</p>
+                <p class="text-xs text-muted mt-1">Ми сьогодні ввечері нікуди не йдемо.</p>
+              </div>
+              <div class="bg-white/90 rounded-xl p-3.5 border border-violet-100">
+                <p class="text-sm font-semibold text-ink">“You aren’t <span class="text-violet-700">listening</span> to me!”</p>
+                <p class="text-xs text-muted mt-1">Ти мене зараз не слухаєш!</p>
+              </div>
+              <div class="bg-white/90 rounded-xl p-3.5 border border-violet-100">
+                <p class="text-sm font-semibold text-ink">“They’re not <span class="text-violet-700">eating</span> cake now.”</p>
+                <p class="text-xs text-muted mt-1">Вони зараз не їдять торт.</p>
+              </div>
+            </div>
+          </div>
+        `,
+      },
+
+      // SLIDE 5: Present Continuous — Questions (?)
+      {
+        id: 'pc-questions',
+        render: () => `
+          <div class="slide-enter glass-card rounded-3xl p-5 sm:p-8 lg:p-9 space-y-5">
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 border-b border-violet-200/70 pb-3.5">
+              <div>
+                <span class="pill-violet text-xs font-semibold px-3 py-1 rounded-full">Slide 5 • Questions (?)</span>
+                <h2 class="font-display text-2xl sm:text-3xl font-semibold text-ink mt-1.5">
+                  Questions &amp; Short Answers <span class="text-base sm:text-xl font-normal text-muted">/ Питання (?)</span>
+                </h2>
+              </div>
+              <div class="bg-violet-100/90 border border-violet-300/80 rounded-2xl px-4 py-2 text-center">
+                <span class="block text-[11px] font-bold uppercase text-violet-800">Word Order / Порядок слів</span>
+                <span class="font-display text-xs sm:text-sm font-semibold text-violet-950">(Wh-) + Am/Is/Are + Subject + V-ing?</span>
+              </div>
+            </div>
+
+            <!-- Yes/No & Wh- Structure -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div class="bg-white/85 rounded-2xl p-4 border border-violet-200/70 text-xs sm:text-sm space-y-1">
+                <p class="font-bold text-violet-900">Yes / No Questions + Short Answers:</p>
+                <p class="text-ink"><strong>Are</strong> you reading? → Yes, I <strong>am</strong>. / No, I’m <strong>not</strong>.</p>
+                <p class="text-ink"><strong>Is</strong> she coming? → Yes, she <strong>is</strong>. / No, she <strong>isn’t</strong>.</p>
+                <p class="text-muted">Короткі відповіді без повторення дієслова з -ing.</p>
+              </div>
+              <div class="bg-yellow-50/85 rounded-2xl p-4 border border-yellow-300/80 text-xs sm:text-sm space-y-1">
+                <p class="font-bold text-amber-950">Wh- Questions (Питальні слова):</p>
+                <p class="text-ink"><strong>What</strong> / <strong>Where</strong> / <strong>Who</strong> / <strong>Why</strong> + am/is/are + subject + V-ing?</p>
+                <p class="text-muted">Питальне слово ставимо на початок перед am / is / are.</p>
+              </div>
+            </div>
+
+            <!-- 6 Question & Answer Examples -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+              <div class="bg-white/90 rounded-xl p-3.5 border border-violet-100">
+                <p class="text-sm font-semibold text-ink">“<span class="text-violet-700">Are you</span> busy right now?”</p>
+                <p class="text-xs text-ink/85 mt-1">→ “Yes, I am.” / “No, I’m not.”</p>
+                <p class="text-xs text-muted mt-0.5">Ти зараз зайнятий(-а)? — Так / Ні.</p>
+              </div>
+              <div class="bg-white/90 rounded-xl p-3.5 border border-violet-100">
+                <p class="text-sm font-semibold text-ink">“<span class="text-violet-700">Is it</span> raining outside?”</p>
+                <p class="text-xs text-ink/85 mt-1">→ “No, it isn’t.”</p>
+                <p class="text-xs text-muted mt-0.5">Надворі йде дощ? — Ні.</p>
+              </div>
+              <div class="bg-white/90 rounded-xl p-3.5 border border-violet-100">
+                <p class="text-sm font-semibold text-ink">“<span class="text-violet-700">What are you</span> doing?”</p>
+                <p class="text-xs text-ink/85 mt-1">→ “I’m drawing a picture.”</p>
+                <p class="text-xs text-muted mt-0.5">Що ти робиш? — Я малюю картинку.</p>
+              </div>
+              <div class="bg-white/90 rounded-xl p-3.5 border border-violet-100">
+                <p class="text-sm font-semibold text-ink">“<span class="text-violet-700">Where is</span> Tom going?”</p>
+                <p class="text-xs text-ink/85 mt-1">→ “He’s going to the library.”</p>
+                <p class="text-xs text-muted mt-0.5">Куди йде Том? — Він іде до бібліотеки.</p>
+              </div>
+              <div class="bg-white/90 rounded-xl p-3.5 border border-violet-100">
+                <p class="text-sm font-semibold text-ink">“<span class="text-violet-700">Who is</span> talking to Mia?”</p>
+                <p class="text-xs text-ink/85 mt-1">→ “Her teacher is talking to her.”</p>
+                <p class="text-xs text-muted mt-0.5">Хто розмовляє з Мією? — Її вчитель.</p>
+              </div>
+              <div class="bg-white/90 rounded-xl p-3.5 border border-violet-100">
+                <p class="text-sm font-semibold text-ink">“<span class="text-violet-700">Why are they</span> laughing?”</p>
+                <p class="text-xs text-ink/85 mt-1">→ “Because it’s really funny.”</p>
+                <p class="text-xs text-muted mt-0.5">Чому вони сміються? — Бо це дуже смішно.</p>
+              </div>
+            </div>
+          </div>
+        `,
+      },
+
+      // SLIDE 6: Present Simple — Quick Refresher & Examples
+      {
+        id: 'ps-refresher',
+        render: () => `
+          <div class="slide-enter glass-card rounded-3xl p-5 sm:p-8 lg:p-9 space-y-5">
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 border-b border-yellow-300/80 pb-3.5">
+              <div>
+                <span class="pill-yellow text-xs font-semibold px-3 py-1 rounded-full">Slide 6 • Present Simple Refresher</span>
+                <h2 class="font-display text-2xl sm:text-3xl font-semibold text-ink mt-1.5">
+                  Present Simple: Habits &amp; Facts <span class="text-base sm:text-xl font-normal text-muted">/ Коротке повторення</span>
+                </h2>
+              </div>
+              <div class="bg-yellow-100/90 border border-yellow-300/80 rounded-2xl px-4 py-2 text-center">
+                <span class="block text-[11px] font-bold uppercase text-amber-950">Markers / Маркери</span>
+                <span class="font-display text-xs sm:text-sm font-semibold text-amber-950">always, usually, often, sometimes, never, every day</span>
+              </div>
+            </div>
+
+            <!-- Rules Summary -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div class="bg-white/85 rounded-2xl p-4 border border-yellow-200/80 text-xs sm:text-sm space-y-1">
+                <p class="font-bold text-amber-950">When We Use It / Коли вживаємо:</p>
+                <p class="text-ink">• <strong>Habits &amp; routines</strong> (щоденні дії та звички)</p>
+                <p class="text-ink">• <strong>Permanent facts &amp; schedules</strong> (постійні факти та розклад)</p>
+              </div>
+              <div class="bg-violet-50/85 rounded-2xl p-4 border border-violet-200/80 text-xs sm:text-sm space-y-1">
+                <p class="font-bold text-violet-900">Third Person (-s / -es) &amp; Do/Does:</p>
+                <p class="text-ink">• <strong>I / you / we / they</strong> + verb (<em>don’t / Do…?</em>)</p>
+                <p class="text-ink">• <strong>He / she / it</strong> + verb<strong>-s/-es</strong> (<em>doesn’t / Does…?</em>)</p>
+              </div>
+            </div>
+
+            <!-- 6 Bilingual Examples -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+              <div class="bg-white/90 rounded-xl p-3.5 border border-yellow-200/80">
+                <p class="text-sm font-semibold text-ink">“I <span class="text-amber-700">wake up</span> at 7 a.m. every day.”</p>
+                <p class="text-xs text-muted mt-1">Я прокидаюся о 7:00 щодня.</p>
+              </div>
+              <div class="bg-white/90 rounded-xl p-3.5 border border-yellow-200/80">
+                <p class="text-sm font-semibold text-ink">“She <span class="text-amber-700">drinks</span> tea in the morning.”</p>
+                <p class="text-xs text-muted mt-1">Вона п’є чай зранку.</p>
+              </div>
+              <div class="bg-white/90 rounded-xl p-3.5 border border-yellow-200/80">
+                <p class="text-sm font-semibold text-ink">“He <span class="text-amber-700">goes</span> to art club on Tuesdays.”</p>
+                <p class="text-xs text-muted mt-1">Він ходить у гурток малювання по вівторках.</p>
+              </div>
+              <div class="bg-white/90 rounded-xl p-3.5 border border-yellow-200/80">
+                <p class="text-sm font-semibold text-ink">“We <span class="text-amber-700">usually</span> visit grandma on Sunday.”</p>
+                <p class="text-xs text-muted mt-1">Ми зазвичай провідуємо бабусю в неділю.</p>
+              </div>
+              <div class="bg-white/90 rounded-xl p-3.5 border border-yellow-200/80">
+                <p class="text-sm font-semibold text-ink">“Cats <span class="text-amber-700">don’t like</span> water.”</p>
+                <p class="text-xs text-muted mt-1">Коти не люблять воду.</p>
+              </div>
+              <div class="bg-white/90 rounded-xl p-3.5 border border-yellow-200/80">
+                <p class="text-sm font-semibold text-ink">“The train <span class="text-amber-700">leaves</span> at 8:15.”</p>
+                <p class="text-xs text-muted mt-1">Потяг відправляється о 8:15 (розклад).</p>
+              </div>
+            </div>
+          </div>
+        `,
+      },
+
+      // SLIDE 7: Side-by-Side Comparison
+      {
+        id: 'comparison',
+        render: () => `
+          <div class="slide-enter glass-card rounded-3xl p-5 sm:p-8 lg:p-9 space-y-4">
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+              <div>
+                <span class="pill-violet text-xs font-semibold px-3 py-1 rounded-full">Slide 7 • Side-by-Side</span>
+                <h2 class="font-display text-2xl sm:text-3xl font-semibold text-ink mt-1">
+                  Present Continuous vs. Present Simple <span class="text-base sm:text-xl font-normal text-muted">/ Порівняння</span>
+                </h2>
+              </div>
+              <p class="text-xs sm:text-sm text-muted">
+                Routine / Always vs. Right Now / Temporary
+              </p>
+            </div>
+
+            <!-- Comparison Table -->
+            <div class="overflow-x-auto rounded-2xl border border-violet-200/80 bg-white/90">
+              <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                <thead>
+                  <tr class="border-b border-violet-200/80 bg-gradient-to-r from-violet-100/90 to-yellow-100/90">
+                    <th class="py-2.5 px-3.5 font-display font-semibold text-ink w-1/4">Feature / Ознака</th>
+                    <th class="py-2.5 px-3.5 font-display font-semibold text-violet-900 w-[37.5%]">Present Continuous (am/is/are + V-ing)</th>
+                    <th class="py-2.5 px-3.5 font-display font-semibold text-amber-950 w-[37.5%]">Present Simple (V / V+s/es)</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-violet-100">
+                  <tr>
+                    <td class="py-2.5 px-3.5 font-semibold text-ink">Meaning / Значення</td>
+                    <td class="py-2.5 px-3.5 text-ink">Happening <strong>now</strong> or <strong>temporary</strong> (зараз / тимчасово)</td>
+                    <td class="py-2.5 px-3.5 text-ink"><strong>Habits</strong>, <strong>routines</strong> &amp; <strong>facts</strong> (звички / факти)</td>
+                  </tr>
+                  <tr>
+                    <td class="py-2.5 px-3.5 font-semibold text-ink">Contrast Pair 1</td>
+                    <td class="py-2.5 px-3.5">“I <strong class="text-violet-700">am reading</strong> a great book right now.” <span class="block text-xs text-muted">Я зараз читаю цікаву книгу.</span></td>
+                    <td class="py-2.5 px-3.5">“I <strong class="text-amber-700">read</strong> books every evening.” <span class="block text-xs text-muted">Я читаю книги щовечора.</span></td>
+                  </tr>
+                  <tr>
+                    <td class="py-2.5 px-3.5 font-semibold text-ink">Contrast Pair 2</td>
+                    <td class="py-2.5 px-3.5">“She <strong class="text-violet-700">is helping</strong> at the café today.” <span class="block text-xs text-muted">Вона допомагає в кав’ярні сьогодні.</span></td>
+                    <td class="py-2.5 px-3.5">“She <strong class="text-amber-700">works</strong> at a café.” <span class="block text-xs text-muted">Вона працює в кав’ярні (постійно).</span></td>
+                  </tr>
+                  <tr>
+                    <td class="py-2.5 px-3.5 font-semibold text-ink">Contrast Pair 3</td>
+                    <td class="py-2.5 px-3.5">“They <strong class="text-violet-700">are playing</strong> tennis right now.” <span class="block text-xs text-muted">Вони грають у теніс прямо зараз.</span></td>
+                    <td class="py-2.5 px-3.5">“They <strong class="text-amber-700">play</strong> tennis on Sundays.” <span class="block text-xs text-muted">Вони грають у теніс по неділях.</span></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        `,
+      },
+
+      // SLIDE 8: Interactive Practice & Mini Check (6 Questions + Score)
+      {
+        id: 'practice',
+        render: () => `
+          <div class="slide-enter glass-card rounded-3xl p-5 sm:p-8 lg:p-9 space-y-4">
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 border-b border-violet-200/70 pb-3">
+              <div>
+                <span class="pill-yellow text-xs font-semibold px-3 py-1 rounded-full">Slide 8 • Mini Check</span>
+                <h2 class="font-display text-2xl sm:text-3xl font-semibold text-ink mt-1">
+                  Interactive Practice <span class="text-base sm:text-xl font-normal text-muted">/ Інтерактивна практика</span>
+                </h2>
+              </div>
+              <div class="flex items-center gap-2.5">
+                <span
+                  id="quiz-score-badge"
+                  class="px-3.5 py-1.5 rounded-xl bg-violet-100 text-violet-950 font-display text-sm font-semibold border border-violet-300/80"
+                >
+                  Score: 0 / 6
+                </span>
+                <button
+                  type="button"
+                  onclick="resetQuiz()"
+                  class="px-3 py-1.5 rounded-xl bg-white hover:bg-yellow-50 text-ink text-xs font-semibold border border-violet-200 transition cursor-pointer"
+                >
+                  Reset / Скинути
+                </button>
+              </div>
+            </div>
+
+            <div id="quiz-list" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3"></div>
+          </div>
+        `,
+      },
+    ];
+
+    /**
+     * 6 Interactive Practice Questions with Bilingual Feedback
+     */
+    const quizItems = [
+      {
+        id: 1,
+        sentence: '1. Look! The puppy ________ with a ball.',
+        options: ['plays', 'is playing'],
+        correct: 'is playing',
+        feedbackEn: '“Look!” shows an action happening right now.',
+        feedbackUa: 'Слово «Look!» вказує на дію прямо зараз.',
+      },
+      {
+        id: 2,
+        sentence: '2. My dad ________ to work every morning.',
+        options: ['drives', 'is driving'],
+        correct: 'drives',
+        feedbackEn: '“Every morning” is a daily routine with “he” (-s).',
+        feedbackUa: '«Every morning» (щоранку) — щоденна звичка (he + V-s).',
+      },
+      {
+        id: 3,
+        sentence: '3. We usually have dinner at 6, but tonight we ________ out.',
+        options: ['eat', 'are eating'],
+        correct: 'are eating',
+        feedbackEn: '“Tonight” contrasts with the usual routine.',
+        feedbackUa: '«Tonight» (сьогодні ввечері) — виняток зі звичного розкладу.',
+      },
+      {
+        id: 4,
+        sentence: '4. ________ she ________ her bike right now?',
+        options: ['Does / ride', 'Is / riding'],
+        correct: 'Is / riding',
+        feedbackEn: 'Question about right now uses Is + subject + V-ing.',
+        feedbackUa: 'Питання про дію зараз: Is + підмет + V-ing.',
+      },
+      {
+        id: 5,
+        sentence: '5. I ________ coffee; I prefer herbal tea.',
+        options: ['don’t drink', '’m not drinking'],
+        correct: 'don’t drink',
+        feedbackEn: 'A general preference/fact uses Present Simple negative.',
+        feedbackUa: 'Постійне уподобання/факт — Present Simple (don’t drink).',
+      },
+      {
+        id: 6,
+        sentence: '6. The sun ________ in the east.',
+        options: ['rises', 'is rising'],
+        correct: 'rises',
+        feedbackEn: 'A general scientific/daily fact uses Present Simple.',
+        feedbackUa: 'Загальновідомий факт — Present Simple (rises).',
+      },
+    ];
+
+    let currentSlide = 0;
+    const selectedAnswers = {};
+
+    /**
+     * Renders the active slide and updates navigation UI
+     */
+    function renderSlide() {
+      const container = document.getElementById('slide-container');
+      container.innerHTML = slides[currentSlide].render();
+
+      if (slides[currentSlide].id === 'practice') {
+        renderQuizItems();
+      }
+
+      updateControls();
+    }
+
+    /**
+     * Renders all 6 quiz questions and updates the live score badge
+     */
+    function renderQuizItems() {
+      const listEl = document.getElementById('quiz-list');
+      if (!listEl) return;
+
+      let correctCount = 0;
+      quizItems.forEach((q) => {
+        if (selectedAnswers[q.id] === q.correct) {
+          correctCount += 1;
+        }
+      });
+
+      const scoreBadge = document.getElementById('quiz-score-badge');
+      if (scoreBadge) {
+        scoreBadge.textContent = `Score: ${correctCount} / ${quizItems.length}`;
+      }
+
+      listEl.innerHTML = quizItems
+        .map((item) => {
+          const chosen = selectedAnswers[item.id];
+          const isAnswered = Boolean(chosen);
+          const isCorrect = chosen === item.correct;
+
+          const optionButtons = item.options
+            .map((opt) => {
+              let btnClass = 'bg-white hover:bg-violet-50 text-ink border-violet-200';
+              if (isAnswered) {
+                if (opt === item.correct) {
+                  btnClass = 'bg-emerald-100 text-emerald-950 border-emerald-400 font-semibold';
+                } else if (opt === chosen) {
+                  btnClass = 'bg-rose-100 text-rose-950 border-rose-300';
+                } else {
+                  btnClass = 'bg-white/60 text-muted border-slate-200 opacity-70';
+                }
+              }
+
+              return `
+                <button
+                  type="button"
+                  onclick="selectQuizOption(${item.id}, '${opt.replace(/'/g, "\\'")}')"
+                  class="px-3 py-1.5 rounded-xl border text-xs sm:text-sm transition cursor-pointer ${btnClass}"
+                >
+                  ${opt}
+                </button>
+              `;
+            })
+            .join('');
+
+          const feedbackHtml = isAnswered
+            ? `
+              <div class="mt-2.5 pt-2 border-t border-slate-200/70 text-xs ${
+                isCorrect ? 'text-emerald-900' : 'text-rose-900'
+              }">
+                <p class="font-bold">${isCorrect ? '✓ Great! / Правильно!' : '✗ Not quite / Спробуй ще:'}</p>
+                <p class="text-ink/90 mt-0.5">${item.feedbackEn}</p>
+                <p class="text-muted mt-0.5">${item.feedbackUa}</p>
+              </div>
+            `
+            : `
+              <p class="mt-2.5 text-xs text-muted">Choose a form above / Обери варіант вище.</p>
+            `;
+
+          return `
+            <div class="bg-white/90 rounded-2xl p-3.5 sm:p-4 border border-violet-200/75 flex flex-col justify-between">
+              <div>
+                <p class="text-sm font-semibold text-ink">${item.sentence}</p>
+                <div class="flex flex-wrap gap-2 mt-2.5">
+                  ${optionButtons}
+                </div>
+              </div>
+              ${feedbackHtml}
+            </div>
+          `;
+        })
+        .join('');
+    }
+
+    /**
+     * Records a quiz answer and refreshes the practice view
+     */
+    function selectQuizOption(questionId, optionValue) {
+      selectedAnswers[questionId] = optionValue;
+      renderQuizItems();
+    }
+
+    /**
+     * Clears all selected quiz answers
+     */
+    function resetQuiz() {
+      Object.keys(selectedAnswers).forEach((key) => delete selectedAnswers[key]);
+      renderQuizItems();
+    }
+
+    /**
+     * Updates slide counter, progress bar, dots, and button states
+     */
+    function updateControls() {
+      const total = slides.length;
+      const counterText = `${currentSlide + 1} / ${total}`;
+
+      document.getElementById('top-slide-counter').textContent = counterText;
+      document.getElementById('progress-bar').style.width = `${((currentSlide + 1) / total) * 100}%`;
+
+      const isFirst = currentSlide === 0;
+      const isLast = currentSlide === total - 1;
+
+      document.getElementById('top-prev-btn').disabled = isFirst;
+      document.getElementById('bottom-prev-btn').disabled = isFirst;
+      document.getElementById('top-next-btn').disabled = isLast;
+      document.getElementById('bottom-next-btn').disabled = isLast;
+
+      const dotsContainer = document.getElementById('dot-indicators');
+      dotsContainer.innerHTML = slides
+        .map((slide, idx) => {
+          const active = idx === currentSlide;
+          return `
+            <button
+              type="button"
+              onclick="goToSlide(${idx})"
+              aria-label="Go to slide ${idx + 1}: ${slide.id}"
+              title="Slide ${idx + 1}"
+              class="h-2.5 rounded-full transition-all cursor-pointer ${
+                active
+                  ? 'w-7 bg-gradient-to-r from-violet-600 to-yellow-500'
+                  : 'w-2.5 bg-violet-300/80 hover:bg-violet-500'
+              }"
+            ></button>
+          `;
+        })
+        .join('');
+    }
+
+    function goToSlide(index) {
+      if (index < 0 || index >= slides.length) return;
+      currentSlide = index;
+      renderSlide();
+    }
+
+    function nextSlide() {
+      if (currentSlide < slides.length - 1) {
+        currentSlide += 1;
+        renderSlide();
+      }
+    }
+
+    function prevSlide() {
+      if (currentSlide > 0) {
+        currentSlide -= 1;
+        renderSlide();
+      }
+    }
+
+    // Keyboard arrow support
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'ArrowRight') {
+        nextSlide();
+      } else if (event.key === 'ArrowLeft') {
+        prevSlide();
+      }
+    });
+
+    // Touch swipe support on slide stage
+    let touchStartX = 0;
+    let touchEndX = 0;
+    const stageEl = document.getElementById('slide-stage');
+
+    stageEl.addEventListener(
+      'touchstart',
+      (e) => {
+        touchStartX = e.changedTouches[0].screenX;
+      },
+      { passive: true }
+    );
+
+    stageEl.addEventListener(
+      'touchend',
+      (e) => {
+        touchEndX = e.changedTouches[0].screenX;
+        const deltaX = touchEndX - touchStartX;
+        if (Math.abs(deltaX) > 45) {
+          if (deltaX < 0) {
+            nextSlide();
+          } else {
+            prevSlide();
+          }
+        }
+      },
+      { passive: true }
+    );
+
+    // Initialize first slide
+    renderSlide();
+  </script>
+</body>
+</html>
